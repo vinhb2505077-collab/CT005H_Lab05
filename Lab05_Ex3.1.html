@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 05 - Sản phẩm Công nghệ Số</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(90deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header-content h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header-content p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* INFO SECTION */
+        .info-section {
+            padding: 40px;
+            background: #f8f9fa;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .info-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .info-card h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .info-item {
+            margin: 15px 0;
+            padding: 10px;
+            background: #f1f8ff;
+            border-radius: 8px;
+        }
+        
+        /* PRODUCTS SECTION */
+        .products-section {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 4px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        /* INFOCRAPHIC CARD */
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        
+        .product-card.inforgraphic {
+            border-top: 5px solid #3498db;
+        }
+        
+        .product-card.video {
+            border-top: 5px solid #e74c3c;
+        }
+        
+        .product-card.pdf {
+            border-top: 5px solid #2ecc71;
+        }
+        
+        .card-header {
+            padding: 25px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .card-header h3 {
+            font-size: 1.8em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .card-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .card-content {
+            padding: 25px;
+        }
+        
+        /* INFOCRAPHIC IMAGE */
+        .inforgraphic-image {
+            width: 100%;
+            border-radius: 10px;
+            border: 3px solid #eee;
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .inforgraphic-image:hover {
+            transform: scale(1.02);
+        }
+        
+        /* VIDEO THUMBNAIL */
+        .video-thumbnail-container {
+            position: relative;
+            width: 100%;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            display: block;
+            transition: transform 0.5s;
+        }
+        
+        .video-thumbnail:hover {
+            transform: scale(1.05);
+        }
+        
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 0, 0, 0.85);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .play-button:hover {
+            background: rgba(255, 0, 0, 1);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        .play-button::after {
+            content: '▶';
+            color: white;
+            font-size: 30px;
+            margin-left: 5px;
+        }
+        
+        .video-details {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+        
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            margin: 10px 5px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1c5a7a);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(52, 152, 219, 0.4);
+        }
+        
+        .btn-youtube {
+            background: linear-gradient(135deg, #FF0000, #CC0000);
+            color: white;
+        }
+        
+        .btn-youtube:hover {
+            background: linear-gradient(135deg, #CC0000, #990000);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 0, 0, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background: linear-gradient(135deg, #27ae60, #219653);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(46, 204, 113, 0.4);
+        }
+        
+        /* FOOTER */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .copyright {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #4a6491;
+            color: #bdc3c7;
+            font-size: 0.9em;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2em;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-section {
+                flex-direction: column;
+            }
+            
+            .play-button {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="header-content">
+                <h1>📱 Bài Thực Hành Lab 05</h1>
+                <p>Ứng dụng Công nghệ Số trong Học tập và Giảng dạy</p>
+            </div>
+        </header>
+
+        <!-- THÔNG TIN CÁ NHÂN -->
+        <section class="info-section">
+            <div class="info-card">
+                <h2>👤 Thông tin Sinh viên</h2>
+                <div class="info-item">
+                    <strong>Họ và tên:</strong> Lê Hoan Vinh
+                </div>
+                <div class="info-item">
+                    <strong>Mã số SV:</strong> B2505077
+                </div>
+                <div class="info-item">
+                    <strong>Lớp học phần:</strong> CT005H
+                </div>
+                <div class="info-item">
+                    <strong>Email:</strong> vinhb2505077@student.ctu.edu.vn
+                </div>
+            </div>
+            
+            <div class="info-card">
+                <h2>📚 Mô tả Bài thực hành</h2>
+                <div class="info-item">
+                    <strong>Phần 1:</strong> Tạo và chỉnh sửa văn bản số
+                </div>
+                <div class="info-item">
+                    <strong>Phần 2:</strong> Tạo nội dung đa phương tiện
+                </div>
+                <div class="info-item">
+                    <strong>Phần 3:</strong> Tạo và quản lý mã nguồn
+                </div>
+                <div class="info-item">
+                    <strong>GitHub Repository:</strong> CT005H_Lab05
+                </div>
+            </div>
+        </section>
+
+        <!-- SẢN PHẨM THỰC HÀNH -->
+        <section class="products-section">
+            <h2 class="section-title">🎯 Sản phẩm đã thực hiện</h2>
+            
+            <div class="products-grid">
+                <!-- CARD 1: INFOGRAPHIC -->
+                <div class="product-card inforgraphic">
+                    <div class="card-header">
+                        <span class="card-icon">🎨</span>
+                        <h3>Infographic</h3>
+                        <p>Lợi ích Công nghệ Số trong Học tập</p>
+                    </div>
+                    <div class="card-content">
+                        <p>Infographic được tạo bằng Canva AI, sử dụng hình ảnh miễn phí từ Unsplash (CC0).</p>
+                        
+                        <!-- HIỂN THỊ INFOGRAPHIC -->
+                        <div style="margin: 20px 0;">
+                            <img src="Lab05_Ex2.1.png" 
+                                 alt="Infographic về lợi ích công nghệ số trong học tập" 
+                                 class="inforgraphic-image">
+                        </div>
+                        
+                        <p><strong>Công cụ:</strong> Canva AI</p>
+                        <p><strong>Bản quyền:</strong> Unsplash (CC0)</p>
+                        
+                        <a href="Lab05_Ex2.1.png" class="btn btn-primary" target="_blank">
+                            📥 Tải ảnh gốc
+                        </a>
+                        <a href="https://canva.com" class="btn btn-success" target="_blank">
+                            🎨 Truy cập Canva
+                        </a>
+                    </div>
+                </div>
+
+                <!-- CARD 2: VIDEO YOUTUBE -->
+                <div class="product-card video">
+                    <div class="card-header">
+                        <span class="card-icon">🎬</span>
+                        <h3>Video YouTube Shorts</h3>
+                        <p>Giới thiệu Lợi ích Công nghệ Số</p>
+                    </div>
+                    <div class="card-content">
+                        <p>Video ngắn 30 giây được tạo bằng CapCut, sử dụng tài liệu miễn phí từ Pexels và FreeSound (CC0).</p>
+                        
+                        <!-- THUMBNAIL VIDEO -->
+                        <div class="video-thumbnail-container">
+                            <img src="https://img.youtube.com/vi/koPMwbczExU/maxresdefault.jpg" 
+                                 alt="Video thumbnail - Lợi ích công nghệ số"
+                                 class="video-thumbnail"
+                                 onerror="this.src='https://img.youtube.com/vi/koPMwbczExU/hqdefault.jpg'">
+                            
+                            <div class="play-button" onclick="window.open('https://youtube.com/shorts/koPMwbczExU', '_blank')"></div>
+                        </div>
+                        
+                        <div class="video-details">
+                            <p><strong>Tiêu đề:</strong> Lợi ích Công nghệ Số trong Học tập</p>
+                            <p><strong>Độ dài:</strong> 30 giây</p>
+                            <p><strong>Công cụ:</strong> CapCut</p>
+                            <p><strong>Bản quyền:</strong> Pexels + FreeSound (CC0)</p>
+                        </div>
+                        
+                        <a href="https://youtube.com/shorts/koPMwbczExU" 
+                           class="btn btn-youtube" 
+                           target="_blank">
+                            ▶️ Xem trên YouTube
+                        </a>
+                        <button class="btn btn-primary" onclick="copyVideoLink()">
+                            📋 Copy Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- CARD 3: PDF BÁO CÁO -->
+                <div class="product-card pdf">
+                    <div class="card-header">
+                        <span class="card-icon">📄</span>
+                        <h3>Báo cáo Nhóm</h3>
+                        <p>Ứng dụng Công nghệ Số trong Học tập</p>
+                    </div>
+                    <div class="card-content">
+                        <p>Báo cáo được tạo bằng Google Docs với sự hợp tác nhóm, sử dụng tính năng Suggesting và Comments.</p>
+                        
+                        <div style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 10px;">
+                            <p><strong>📊 Thông tin file:</strong></p>
+                            <p>• Định dạng: PDF</p>
+                            <p>• Số trang: 1 trang</p>
+                            <p>• Công cụ: Google Docs</p>
+                            <p>• Tính năng: Version History, Comments</p>
+                        </div>
+                        
+                        <p><strong>Nội dung:</strong> Phân tích ứng dụng công nghệ số trong học tập hiện đại.</p>
+                        
+                        <a href="Lab05_Ex1.2.pdf" class="btn btn-success" target="_blank">
+                            📄 Xem PDF
+                        </a>
+                        <a href="https://docs.google.com" class="btn btn-primary" target="_blank">
+                            📝 Truy cập Google Docs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <h3>📋 Thông tin Bản quyền</h3>
+            <div style="max-width: 800px; margin: 20px auto; line-height: 1.8;">
+                <p><strong>Infographic:</strong> Tạo bởi Canva AI, hình ảnh từ Unsplash (Giấy phép CC0 - Miễn phí bản quyền)</p>
+                <p><strong>Video:</strong> Tạo bởi CapCut, video từ Pexels, âm thanh từ FreeSound (Giấy phép CC0)</p>
+                <p><strong>Báo cáo:</strong> Nội dung tham khảo từ Google Gemini, chỉnh sửa nhóm trên Google Docs</p>
+                <p><strong>Trang web:</strong> Code HTML viết bởi sinh viên, sử dụng GitHub Copilot hỗ trợ</p>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 - Bài thực hành Lab 05 - Môn Tin học Văn phòng - CT005H</p>
+                <p>Trường Đại học Công nghệ Thông tin | GitHub Repository: CT005H_Lab05</p>
+                <p style="margin-top: 10px; font-size: 0.8em;">
+                    *Tất cả sản phẩm sử dụng cho mục đích học tập, tuân thủ bản quyền và ghi rõ nguồn*
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Function để copy link video
+        function copyVideoLink() {
+            const videoLink = 'https://youtube.com/shorts/koPMwbczExU';
+            navigator.clipboard.writeText(videoLink)
+                .then(() => {
+                    alert('✅ Đã copy link video vào clipboard!\n' + videoLink);
+                })
+                .catch(err => {
+                    alert('❌ Không thể copy link. Vui lòng copy thủ công.');
+                });
+        }
+        
+        // Function để kiểm tra ảnh infographic
+        function checkImage() {
+            const img = document.querySelector('.inforgraphic-image');
+            img.onerror = function() {
+                this.src = 'https://via.placeholder.com/600x400/3498db/ffffff?text=Infographic+Lab05';
+                this.alt = 'Infographic không tìm thấy, vui lòng kiểm tra file Lab05_Ex2.1.png';
+            };
+        }
+        
+        // Function để kiểm tra thumbnail video
+        function checkVideoThumbnail() {
+            const img = document.querySelector('.video-thumbnail');
+            img.onerror = function() {
+                this.src = 'https://via.placeholder.com/600x400/e74c3c/ffffff?text=Video+Thumbnail';
+                this.alt = 'Thumbnail video không tải được';
+            };
+        }
+        
+        // Chạy khi trang tải xong
+        window.onload = function() {
+            checkImage();
+            checkVideoThumbnail();
+        };
+    </script>
+</body>
+</html>
