@@ -42,9 +42,9 @@ CT005H_Lab05/
 └── LICENSE.md # Giấy phép MIT
 
 ## 🔗 Liên kết quan trọng
-- **Repository chính (nộp bài):** [Link repository từ Classroom]
+- **Repository chính (nộp bài):** https://github.com/25-26Sem2-Courses/ct005hm05-labs-vinhb2505077-collab
 - **Video YouTube:** https://youtube.com/shorts/koPMwbczExU
-- **GitHub Pages:** (nếu có) https://vinhb2505077-collab.github.io/CT005H_Lab05/
+- **GitHub Pages:** (nếu có) https://vinhb2505077-collab/CT005H_Lab05/
 
 ## 📄 Giấy phép
 Dự án sử dụng giấy phép MIT. Xem chi tiết trong file [LICENSE.md](LICENSE.md).
